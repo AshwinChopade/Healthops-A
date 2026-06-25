@@ -646,7 +646,7 @@ export default function DoctorDashboard() {
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   {todayVisitsList.slice(0, 4).map(v => (
-                    <div key={v.id} className="bg-white dark:bg-gray-900/10 backdrop-blur rounded-xl p-3">
+                    <div key={v.id} className="bg-white/10 dark:bg-gray-900/10 backdrop-blur rounded-xl p-3">
                       <p className="font-semibold text-sm">{v.patient.fullName}</p>
                       <p className="text-xs text-white/70">{fmtTime(v.visitAt)} · {v.diagnosis || 'No diagnosis'}</p>
                     </div>
@@ -753,7 +753,7 @@ export default function DoctorDashboard() {
                         {filtP.map(p => (
                           <tr key={p.id} className="hover:bg-gray-50 dark:hover:bg-gray-800 dark:bg-gray-800 transition-colors">
                             <td className="px-5 py-3.5">
-                              <span className="font-mono text-xs bg-gray-100 dark:bg-gray-700 text-gray-700 px-2 py-1 rounded-lg font-semibold">{p.code}</span>
+                              <span className="font-mono text-xs bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200 px-2 py-1 rounded-lg font-semibold">{p.code}</span>
                             </td>
                             <td className="px-4 py-3.5">
                               <div className="flex items-center gap-2.5">

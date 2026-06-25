@@ -16,6 +16,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.nio.charset.StandardCharsets;
 import java.time.Instant;
@@ -63,6 +64,7 @@ public class DoctorController {
   }
 
   @GetMapping("/patients/{id}")
+  @Transactional
   public ResponseEntity<Patient> getPatient(@PathVariable Long id, Authentication auth) {
     var doctor = doctorRepo.findByUserEmail(auth.getName()).orElseThrow();
     return patientRepo.findById(id)
@@ -72,6 +74,7 @@ public class DoctorController {
   }
 
   @PutMapping("/patients/{id}")
+  @Transactional
   public ResponseEntity<Patient> editPatient(@PathVariable Long id,
       @RequestBody Patient updated, Authentication auth) {
     var doctor = doctorRepo.findByUserEmail(auth.getName()).orElseThrow();
@@ -89,6 +92,7 @@ public class DoctorController {
   // ─── Visits ───────────────────────────────────────────────────────────────
 
   @PostMapping("/visits")
+  @Transactional
   public Visit createVisit(@RequestBody CreateVisitRequest req, Authentication auth) {
     var patient = patientRepo.findById(req.patientId()).orElseThrow();
     var appointment = req.appointmentId() != null ?
