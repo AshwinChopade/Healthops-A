@@ -1,1 +1,37 @@
+
+# Environment variables and secrets
 .env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+
+# Java / Maven
+**/target/
+*.class
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# VS Code
+.vscode/
+
+# Node.js
+node_modules/
+**/node_modules/
+frontend/dist/
+frontend/build/
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
